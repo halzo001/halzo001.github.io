@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アプリ更新情報</title>
+
+  <style>
+    ul {
+      padding-left: 15px;
+    }
+
+    li {
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<font size="-1">
+  <b>BasicMemo 運営終了のお知らせ</b><br><br>
+
+  いつも「BasicMemo」をご利用いただき、ありがとうございます。<br><br>
+
+  このたび、2027年2月28日をもって、本アプリの運営を終了することとなりました。<br><br>
+
+  2027年1月末を目途にGoogle Playからの新規配信を終了し、3月1日以降はクラウドへのデータの保存・読み込み機能がご利用いただけなくなります。<br><br>
+
+  運営終了後も端末内のメモデータは自動的に削除されませんが、アプリの正常な動作は保証されません。<br><br>
+
+  終了日までに必要なデータの外部保存や、他のメモアプリへの移行をご検討ください。<br><br>
+
+  詳しくは、下記「詳細を見る」のボタン、またはメモ一覧画面のメニューからご確認ください。<br>
+
+
+</font>
+
+<script>
+  function getAppVersion() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('appVer');
+  }
+
+  (function () {
+    const appVer = getAppVersion();
+    if (!appVer) return;
+
+    document.querySelectorAll('[data-app]').forEach(el => {
+      const targets = el
+        .getAttribute('data-app')
+        .split(',')
+        .map(v => v.trim());
+
+      if (!targets.includes(appVer)) {
+        el.style.display = 'none';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
